@@ -143,7 +143,12 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const E=boot(true,()=>Promise.reject({code:'unavailable',message:'The assistant is not configured on the server yet.'}));
   await wait(500);
   E.w.KovaChat.open(); E.w.KovaChat.send('what is sleep efficiency'); await wait(250);
-  ck('p52: when Kova\u2019s AI fails, it still answers and says nothing about the server',E.doc.getElementById('kcFoot').textContent===''&&!!E.doc.querySelector('.kc-a')&&!/server/.test(E.doc.querySelector('.kc-a').textContent));
+  /* p53, the owner: "always offline even though it has a server": a server that answers with a reason is not offline */
+  ck('p53: when Kova\u2019s AI fails with a reason, it still answers, says the reason under the answer, and never says "once you are online"',E.doc.getElementById('kcFoot').textContent===''&&!!E.doc.querySelector('.kc-a')&&/not configured on the server yet/.test(E.doc.querySelector('.kc-a').textContent)&&!/once you are online/.test(E.doc.querySelector('.kc-a').textContent));
+  const C2=boot(true,()=>Promise.reject({code:'unavailable',message:'Kova\u2019s AI has run out of credit. The owner adds credit at console.anthropic.com, under Billing.'}));
+  await wait(500);
+  C2.w.KovaChat.open(); C2.w.KovaChat.send('how much protein do I need'); await wait(250);
+  ck('p53: out of credit says so (not offline), and is not asked again by itself',/run out of credit/.test(C2.doc.querySelector('.kc-a').textContent)&&!/once you are online/.test(C2.doc.querySelector('.kc-a').textContent)&&!C2.w.KovaChat.history().slice(-1)[0].pend);
 
   // ---------- p52: asked while Kova's AI was out of reach: asked again by itself once back online ----------
   let up=false;

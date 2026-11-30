@@ -32133,7 +32133,7 @@ window.KovaChat=(function(){
           +'</div>';
       }
       return '<div class="kc-a'+(m.err?' err':'')+'">'+md(m.content)+extra
-        +(m.local?'<div class="kc-src">'+(m.signin?'Quick answer from the on-device guide':m.pend?'Answered on this device \u00b7 Kova\u2019s full answer comes by itself once you are online':'Answered on this device')+'</div>':'')+'</div>';
+        +(m.local?'<div class="kc-src">'+(m.signin?'Quick answer from the on-device guide':m.ai?'Answered on this device \u00b7 '+esc(String(m.ai).replace(/\.$/,''))+'.':m.pend?'Answered on this device \u00b7 Kova\u2019s full answer comes by itself once you are online':'Answered on this device')+'</div>':'')+'</div>';
     }).join('');
     if(busy) logEl.insertAdjacentHTML('beforeend','<div class="kc-typing"><i></i><i></i><i></i></div>');
     scrollEnd();
@@ -32328,7 +32328,7 @@ window.KovaChat=(function(){
           if(!r.ok){ var e=new Error(j.error||('HTTP '+r.status)); e.code=CODE[r.status]||('http-'+r.status); throw e; }
           return j;
         });
-      }, function(){ var e=new Error('network'); e.code='unavailable'; throw e; })
+      }, function(x){ var e=new Error(x&&x.code==='signin'?'Sign in first.':'network'); e.code=x&&x.code==='signin'?'unauthenticated':'unavailable'; e.net=!(x&&x.code==='signin'); throw e; })
       .then(function(j){
         var loc=window.KovaReason?KovaReason.answer(text):null;
         done((j&&j.text)||'No reply came back.',
@@ -32340,10 +32340,15 @@ window.KovaChat=(function(){
            say why in the server's own words (p40: "not configured on the
            server yet" is something the owner can act on) */
         if(/not-found|unavailable|internal|deadline/.test(code)){
-          /* p52: no server message on screen; it is kept for the console */
-          foot.textContent='';
+          /* p53, the owner: "always offline even though it has a server".
+             The server answering with a reason (out of credit, a key, not
+             set up) is not "offline": say the reason in one quiet line and
+             do not promise a full answer "once you are online". Only no
+             answer at all (the network) waits for the connection. */
           try{ if(why) console.warn('Kova chat: '+why); }catch(x){}
-          doneR(localAnswer(text),true);
+          foot.textContent='';
+          if(e&&e.net||!why) doneR(localAnswer(text),true);
+          else { var la=localAnswer(text); if(la&&typeof la==='object') done(la.text,{links:la.links,viz:la.viz,q:la.q,depth:la.depth,local:true,ai:why}); else done(la,{local:true,ai:why}); }
         } else if(/payment-required/.test(code)){
           /* Kova Pro: the on-device guide answers, and the plan screen says why */
           foot.textContent='The full assistant is part of Kova Pro';
