@@ -64,7 +64,7 @@ function memDb(init) {
   // ---- 4. meet your team (a team with no jobs yet)
   view('team');
   const meet = doc.querySelector('.tp-meet');
-  ck('a new team shows Meet your team with what you want help with', !!meet && /What do you want help with/.test(meet.textContent) && meet.querySelectorAll('[data-tp="need"]').length >= 6);
+  ck('a new team shows Meet your team with what you want help with', !!meet && /Pick what you want help with/.test(meet.textContent) && meet.querySelectorAll('[data-tp="need"]').length >= 6);
   meet.querySelector('[data-k="train"]').click(); doc.querySelector('.tp-meet [data-k="plan"]').click();
   const meet2 = doc.querySelector('.tp-meet');
   ck('picking needs names the teammates and their first jobs', /Atlas/.test(meet2.textContent) && /Ava/.test(meet2.textContent) && /First job/.test(meet2.textContent) && /Start with Atlas/.test(meet2.textContent));

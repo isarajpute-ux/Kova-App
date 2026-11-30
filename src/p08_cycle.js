@@ -346,7 +346,7 @@ window.KovaCycle=(function(){
     var t=D.on?today():null, s=stats();
     if(!D.on){
       return '<div class="kcx-card kcx-start"><div class="kcx-ph"><span>Track your cycle</span></div>'
-        +'<p class="kcx-p">Your period, symptoms and fertile window, linked to your sleep, training, food and heart data. Kova stops calling normal luteal-phase changes a problem.</p>'
+        +'<p class="kcx-p">Your period and fertile window, linked to your sleep, training and food.</p>'
         +'<label class="kcx-lbl">When did your last period start?<input type="date" id="kcxStart" max="'+key(Date.now())+'"></label>'
         +'<div class="kcx-acts"><button class="kcx-btn" data-k="start">Start tracking</button><button class="kcx-btn ghost" data-k="startnow">It started today</button></div>'
         +'<p class="kcx-fine">Stays on this device unless you turn on sync. Not a method of birth control.</p></div>';

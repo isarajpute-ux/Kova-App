@@ -386,13 +386,13 @@ window.KovaTeamPlus=(function(){
     var k=K(), pk=NEEDS.filter(function(n){ return S.sel.indexOf(n.k)>=0&&byTpl(n.tpl); });
     var seen=[], rows=pk.filter(function(n){ var e=byTpl(n.tpl); if(seen.indexOf(e.id)>=0) return false; seen.push(e.id); return true; });
     var first=rows[0]&&byTpl(rows[0].tpl);
-    return '<div class="crd-card tp-meet"><div class="crd-chd"><span>Meet your team</span><small>What do you want help with? Kova picks the teammates and gives each one a first job.</small></div>'
+    return '<div class="crd-card tp-meet"><div class="crd-chd"><span>Meet your team</span><small>Pick what you want help with.</small></div>'
       +'<div class="tp-needs" role="group" aria-label="What you want help with">'+NEEDS.filter(function(n){ return byTpl(n.tpl); }).map(function(n){ var on=S.sel.indexOf(n.k)>=0;
         return '<button class="crd-pill'+(on?' on':'')+'" data-tp="need" data-k="'+n.k+'" aria-pressed="'+on+'">'+esc(n.l)+'</button>'; }).join('')+'</div>'
       +(rows.length?'<div class="tp-meetl">'+rows.map(function(n){ var e=byTpl(n.tpl);
         return '<div class="tp-mrow">'+k.av(e)+'<div><b>'+esc(e.n)+'</b> <span>'+esc(e.title)+'</span><small>First job: “'+esc(n.first)+'”</small><small>'+esc(needLine(n,e))+'</small></div></div>'; }).join('')+'</div>':'')
       +'<div class="crd-row"><button class="crd-btn" data-tp="meetgo"'+(rows.length?'':' disabled')+'>'+(first?'Start with '+esc(first.n):'Pick one or more')+'</button><button class="crd-btn ghost" data-tp="meetskip">Not now</button></div>'
-      +'<div class="tp-hint">The ready-made routines stay on the Routines page, where you can turn them on or off.</div></div>';
+      +'<div class="tp-hint">Change them any time in Routines.</div></div>';
   }
   function meetGo(){
     var k=K(), pk=NEEDS.filter(function(n){ return S.sel.indexOf(n.k)>=0&&byTpl(n.tpl); }); if(!k||!pk.length) return null;
