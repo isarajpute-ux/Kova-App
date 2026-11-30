@@ -8237,6 +8237,17 @@ body.light-mode .kvd-ind{background:radial-gradient(130% 120% at 28% 18%,color-m
 /* soft light */
 body.soft-light .kvd-dock{background:rgba(48,44,52,.88)}
 body.soft-light .kvd-t:not(.on){background:linear-gradient(150deg,#4A4650 0%,#38353D 100%)}
+/* p55, the owner: "I don't like how the graphs aren't blended in the icons tab".
+   The week chart slid under the dock and was cut off hard at its edge. Now the
+   page fades and softly blurs into the dock: a veil above it, masked from
+   clear to full, in each look's own colour. */
+.kvd-dock{isolation:isolate}
+.kvd-dock::before{content:"";position:absolute;z-index:-1;left:-18px;right:-18px;top:-72px;bottom:calc(-16px - env(safe-area-inset-bottom,0px));pointer-events:none;
+  background:linear-gradient(180deg,rgba(16,8,14,0) 0%,rgba(16,8,14,.55) 45%,rgba(16,8,14,.9) 78%);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+body.light-mode .kvd-dock::before{background:linear-gradient(180deg,rgba(246,242,238,0) 0%,rgba(246,242,238,.6) 45%,rgba(246,242,238,.94) 78%)}
+body.soft-light .kvd-dock::before{background:linear-gradient(180deg,rgba(62,56,66,0) 0%,rgba(62,56,66,.55) 45%,rgba(62,56,66,.9) 78%)}
 
 </style>
 <style id="p08-booking">
