@@ -135,7 +135,7 @@ function boot() {
   ck('deleting an account removes its likes, comments and follows', db.get(`srv/social/posts/ana/${pid}/likes/bo`) == null && Object.keys(db.get(`srv/social/posts/ana/${pid}/comments`) || {}).length === 0 && Object.keys(db.get('srv/social/followers/ana') || {}).length === 0 && db.get('srv/social/handles/bo_b') == null);
 
   // friends feed: the app
-  ck('the friends feed is one row in Settings, off by default, and not a card on Workout', /Off\. Share workouts/.test(doc.getElementById('ksoRow').textContent) && !!doc.querySelector('#s-settings #ksoRow') && !doc.querySelector('#s-move .kso-entry'));
+  ck('the friends feed is one row in Settings, off by default, and not a card on Workout', /Off\. Share with people you choose/.test(doc.getElementById("ksoRow").textContent) && !!doc.querySelector('#s-settings #ksoRow') && !doc.querySelector('#s-move .kso-entry'));
   const H = { 'Bench press': [{ t: Date.now() - 9 * 864e5, e1: 200 }, { t: Date.now(), e1: 210 }] };
   w.localStorage.setItem('kova_hist_v1', JSON.stringify(H));
   w.localStorage.setItem('kova_log_v1', JSON.stringify([{ t: Date.now(), day: 'Push', mins: 48, ex: [{ n: 'Bench press', sets: [{}, {}, {}] }] }]));

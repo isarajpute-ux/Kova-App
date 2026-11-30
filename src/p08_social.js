@@ -238,7 +238,7 @@ window.KovaSocial=(function(){
       after.parentNode.insertBefore(c,after.nextSibling); c.addEventListener('click',openFeed);
     }
     c.innerHTML='<div class="li-ico"><svg class="ic" style="color:var(--acc)"><use href="#i-heartbeat"/></svg></div><div style="flex:1"><div class="li-name">Friends</div><div class="li-sub">'
-      +(S.on?'@'+esc(S.handle)+' \u00b7 your friends\u2019 workouts and records':'Off. Share workouts and PRs with people you choose.')+'</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg>';
+      +(S.on?'@'+esc(S.handle)+' \u00b7 your friends\u2019 workouts and records':'Off. Share with people you choose.')+'</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg>';
   }
   function watch(){
     var A=window.KovaAnalytics; if(!A||A.__so) return;

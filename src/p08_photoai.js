@@ -41,7 +41,7 @@ window.KovaPhotoAI=(function(){
   function row(){
     var o=on();
     return '<div class="kpa-row"><div class="kpa-t"><b>Read photos with Kova’s AI</b><small>'
-      +(o?'On: a photo is read only when you tap Scan, Compare or Read, with the cheaper model, and the same photo is never paid for twice.'
+      +(o?'On: only when you tap Scan or Read. Never paid twice.'
          :'Off: photos are never sent to Kova’s AI, so they use no credit. Typing and talking still work.')
       +'</small></div><button type="button" class="kpa-tog'+(o?' on':'')+'" role="switch" aria-checked="'+o+'" aria-label="Read photos with Kova’s AI"><span></span></button></div>';
   }

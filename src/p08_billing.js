@@ -257,7 +257,7 @@ window.KovaBilling=(function(){
     if(document.getElementById('kbiManage')) return;
     var wrap=document.createElement('div');
     wrap.innerHTML='<div class="list-item tap" id="kbiManage" data-kbi="manage"><div class="li-ico"><svg class="ic"><use href="#i-refresh"/></svg></div><div style="flex:1"><div class="li-name">Manage or cancel subscription</div><div class="li-sub">Opens '+(plat()==='ios'?'the App Store':plat()==='android'?'Google Play':'your billing page')+' in one tap</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>'
-      +'<div class="list-item tap" id="kbiRestore" data-kbi="restore" style="margin-bottom:16px"><div class="li-ico"><svg class="ic"><use href="#i-cloud"/></svg></div><div style="flex:1"><div class="li-name">Restore purchases</div><div class="li-sub">On a new phone, or after reinstalling</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>';
+      +'<div class="list-item tap" id="kbiRestore" data-kbi="restore" style="margin-bottom:16px"><div class="li-ico"><svg class="ic"><use href="#i-cloud"/></svg></div><div style="flex:1"><div class="li-name">Restore purchases</div><div class="li-sub">On a new phone</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>';
     plan.style.marginBottom='8px';
     var ref=plan.nextSibling;
     while(wrap.firstChild) plan.parentNode.insertBefore(wrap.firstChild,ref);

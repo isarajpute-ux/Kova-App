@@ -197,7 +197,7 @@ window.KovaRecap=(function(){
     if(document.getElementById('krcRow')) return;
     var tour=document.querySelector('#s-settings [data-go="tour"]'); if(!tour) return;
     var d=document.createElement('div');
-    d.innerHTML='<div class="list-item tap" id="krcRow" style="margin-bottom:16px"><div class="li-ico"><svg class="ic" style="color:var(--acc)"><use href="#i-sparkles"/></svg></div><div style="flex:1"><div class="li-name">Your week, connected</div><div class="li-sub">Your recap, as pictures to share</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>';
+    d.innerHTML='<div class="list-item tap" id="krcRow" style="margin-bottom:16px"><div class="li-ico"><svg class="ic" style="color:var(--acc)"><use href="#i-sparkles"/></svg></div><div style="flex:1"><div class="li-name">Your week, connected</div><div class="li-sub">Your recap, to share</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>';
     tour.style.marginBottom='8px';
     tour.parentNode.insertBefore(d.firstChild,tour.nextSibling);
     var row=document.getElementById('krcRow'), nx=row.nextElementSibling;

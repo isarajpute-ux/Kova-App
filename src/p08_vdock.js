@@ -263,7 +263,7 @@ window.KovaVDock=(function(){
     };
     var hrv=a.hrv, rhr=a.rhr, sl=a.sleep;
     return '<div class="kvd-card kvd-power">'
-      +'<div class="kvd-ch"><div><div class="kvd-ct">Recovery</div><div class="kvd-cs">Today, from sleep, HRV and resting heart rate</div></div>'
+      +'<div class="kvd-ch"><div><div class="kvd-ct">Recovery</div><div class="kvd-cs">From sleep, HRV and resting heart</div></div>'
       +'<button class="kvd-sq" data-go="recovery" aria-label="Open recovery"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></button></div>'
       +'<div class="kvd-big" role="button" tabindex="0" aria-label="'+(s==null?'No recovery score yet':'Recovery '+s+' of 100')+'. Shows where it comes from"><span class="kvd-num">'+(s==null?'—':s)+'</span><span class="kvd-unit">'+(s==null?'':'/100')+'</span>'
       +'<span class="kvd-word '+(s==null?'none':s>=75?'good':s>=50?'mid':'bad')+'">'+(s==null?'Wear your watch to bed for a score':esc(word(s)))+'</span></div>'

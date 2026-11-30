@@ -10212,7 +10212,7 @@ body.light-mode .kpa{--pa-ink:#1E1416;--pa-mute:rgba(30,20,22,.58);--pa-off:rgba
   <div class="list-item" style="margin-bottom:16px" data-go="strength">
     <div class="li-ico"><svg class="ic"><use href="#i-barbell"/></svg></div>
     <div style="flex:1"><div class="li-name">Strength check-in</div>
-    <div class="li-sub" id="stEntrySub">Tell Kova what you lift now instead of letting it estimate</div></div>
+    <div class="li-sub" id="stEntrySub">Tell Kova what you lift now</div></div>
     <svg class="ic" style="font-size:15px;opacity:.4"><use href="#i-chevron-right"/></svg>
   </div>
 
@@ -13266,7 +13266,7 @@ body.ks-on #kovaFab{display:none!important}
   <div class="list-item tap" data-go="strength" style="margin-bottom:16px">
     <div class="li-ico"><svg class="ic"><use href="#i-barbell"/></svg></div>
     <div style="flex:1"><div class="li-name">Strength check-in</div>
-    <div class="li-sub" id="stTileS">Tell Kova what you lift now instead of letting it estimate</div></div>
+    <div class="li-sub" id="stTileS">Tell Kova what you lift now</div></div>
     <svg class="ic" style="font-size:15px;opacity:.4"><use href="#i-chevron-right"/></svg>
   </div>
 
@@ -13347,15 +13347,15 @@ body.ks-on #kovaFab{display:none!important}
 
   <div class="sec-h">Data & privacy</div>
   <div class="sub" id="kovaBackupStatus" style="margin-bottom:9px">Checking…</div>
-  <div class="list-item tap" id="kovaBackupBtn"><div class="li-ico"><svg class="ic"><use href="#i-clipboard-text"/></svg></div><div style="flex:1"><div class="li-name">Back up my data</div><div class="li-sub">Saves a file with everything in the app</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>
-  <div class="list-item tap" id="kovaRestoreBtn"><div class="li-ico"><svg class="ic"><use href="#i-refresh"/></svg></div><div style="flex:1"><div class="li-name">Restore from a backup</div><div class="li-sub">Replaces what’s here with a saved file</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>
+  <div class="list-item tap" id="kovaBackupBtn"><div class="li-ico"><svg class="ic"><use href="#i-clipboard-text"/></svg></div><div style="flex:1"><div class="li-name">Back up my data</div><div class="li-sub">One file with everything</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>
+  <div class="list-item tap" id="kovaRestoreBtn"><div class="li-ico"><svg class="ic"><use href="#i-refresh"/></svg></div><div style="flex:1"><div class="li-name">Restore from a backup</div><div class="li-sub">From a saved file</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>
   <div class="list-item" data-toast="This clears everything and cannot be undone in the real app." style="margin-bottom:16px"><div class="li-ico"><svg class="ic" style="color:var(--bad)"><use href="#i-trash"/></svg></div><div style="flex:1"><div class="li-name" style="color:var(--bad)">Delete all data</div></div></div>
   <input type="file" id="kovaRestoreFile" accept=".json,application/json" style="display:none"/>
 
   <div class="sec-h">Getting started</div>
   <div class="list-item tap" data-go="tour" style="margin-bottom:16px">
     <div class="li-ico"><svg class="ic" style="color:var(--acc)"><use href="#i-info-circle"/></svg></div>
-    <div style="flex:1"><div class="li-name">What Kova does</div><div class="li-sub">Walk through every screen again</div></div>
+    <div style="flex:1"><div class="li-name">What Kova does</div><div class="li-sub">A tour of every screen</div></div>
     <svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg>
   </div>
 
@@ -26105,13 +26105,13 @@ window.__paintSport=function(){ if(window.__paintPlanGen) try{ __paintPlanGen();
     var nEl=document.getElementById('stTileN'), sEl=document.getElementById('stTileS');
     if(nEl) nEl.innerHTML=done+'<span class="unit"> / '+LIFTS.length+'</span>';
     if(sEl) sEl.textContent = done===0
-      ? 'Tell Kova what you lift now instead of letting it estimate'
+      ? 'Tell Kova what you lift now'
       : (done<LIFTS.length ? done+' of '+LIFTS.length+' measured \u00b7 '
                              +(LIFTS.length-done)+' still estimated'
                            : 'All '+LIFTS.length+' groups measured');
     var eSub=document.getElementById('stEntrySub');
     if(eSub) eSub.textContent = done===0
-      ? 'Tell Kova what you lift now instead of letting it estimate'
+      ? 'Tell Kova what you lift now'
       : done+' of '+LIFTS.length+' groups measured';
   }
 
@@ -46076,7 +46076,7 @@ window.KovaMaint=(function(){
     var el=document.getElementById('slpBurn'); if(!el) return;
     var p=prof();
     if(!p){
-      el.innerHTML=card('ENERGY WHILE YOU SLEPT','<div class="km-empty">Sleep burn is worked out from your resting metabolism, which needs your age, height and weight.</div>'
+      el.innerHTML=card('ENERGY WHILE YOU SLEPT','<div class="km-empty">Needs your age, height and weight.</div>'
         +'<div class="chip on km-cta" data-go="maint">Add them in Fuel \u00b7 5 questions</div>',null,null,'maint');
       return;
     }
@@ -46169,7 +46169,7 @@ window.KovaLive=(function(){
   function sleepPanel(){
     var N=KovaSleepLog.nights(), h='';
     if(!N.length){
-      return card('SLEEP','<div class="km-empty">No nights yet. Sleep fills in the morning after your watch syncs \u2014 duration first, then stages if your watch records them.</div>'
+      return card('SLEEP','<div class="km-empty">No nights yet. They arrive each morning from your watch.</div>'
         +'<div class="kl-acts">'+btn('Connect your watch','watch',1)+btn('How syncing works','help')+'</div>','Nothing on this screen is sample data.');
     }
     var last=N[N.length-1], wk=N.slice(-7);
@@ -46180,22 +46180,22 @@ window.KovaLive=(function(){
         if(r[1]==null) return;
         h+=rail(r[0],Math.round(r[1]),'min',0,Math.ceil(mx*1.5/30)*30);
       });
-    } else h+='<div class="km-src">Your watch sent a total but no stages, so Kova doesn\u2019t show a stage split.</div>';
+    } else h+='<div class="km-src">Your watch sent no stages.</div>';
     h+='<div class="kl-sub">LAST '+wk.length+' NIGHT'+(wk.length>1?'S':'')+'</div>'+nightBars(wk);
     var avg=wk.reduce(function(a,n){return a+n.mins;},0)/wk.length;
     var foot='Average '+hm(avg)+' over '+wk.length+' night'+(wk.length>1?'s':'')+(last.hrv?' \u00b7 HRV '+last.hrv+' ms':'')+' \u00b7 synced '+age();
-    return card('LAST NIGHT',h,foot)+(N.length<14?'<div class="km-src kl-note">Sleep score, stage trends and \u201cwhat moves it\u201d need two weeks of nights. '+(14-N.length)+' to go.</div>':'');
+    return card('LAST NIGHT',h,foot)+(N.length<14?'<div class="km-src kl-note">Sleep score and trends need two weeks of nights. '+(14-N.length)+' to go.</div>':'');
   }
   function vitalsPanel(){
     if(!DATA.vitals()){
-      return card('VITALS','<div class="km-empty">Resting heart rate, HRV, blood oxygen and breathing rate come from your watch. Nothing shows until it sends them.</div>'
+      return card('VITALS','<div class="km-empty">Heart rate, HRV, oxygen and breathing come from your watch.</div>'
         +'<div class="kl-acts">'+btn('Connect your watch','watch',1)+btn('How syncing works','help')+'</div>','Nothing on this screen is sample data.');
     }
     var R=[['RESTING HR','hr','bpm',40,100],['HRV','hrv','ms',0,150],['BLOOD OXYGEN','spo2','%',85,100],['BREATHING','resp','/min',8,24],['VO2 MAX','vo2','',20,70]], h='';
     R.forEach(function(r){ if(has(r[1])) h+=rail(r[0],Math.round(get(r[1])*10)/10,r[2],r[3],r[4]); });
     var base=[]; if(has('rhr_base')) base.push('RHR baseline '+get('rhr_base')); if(has('hrv_base')) base.push('HRV baseline '+get('hrv_base'));
     return card('FROM YOUR WATCH',h,(base.length?base.join(' \u00b7 ')+' \u00b7 ':'')+'synced '+age())
-      +'<div class="km-src kl-note">Readiness, stress and fitness age build on two weeks of these readings.</div>';
+      +'<div class="km-src kl-note">Readiness and stress need two weeks of readings.</div>';
   }
   function movePanel(){
     var L=sessions(), q=null; try{ q=KP.get('quiz'); }catch(e){}
@@ -46213,7 +46213,7 @@ window.KovaLive=(function(){
       +'<div><div class="kv-lbl">TIME</div><div class="kv-num">'+(last.mins||0)+'<i>min</i></div></div></div>';
     return card('TRAINING',h,(last.day?esc(last.day)+' \u00b7 ':'')+new Date(last.t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+' \u00b7 '+L.length+' logged in total')
       +'<div class="kl-acts" style="margin:0 0 10px">'+btn('Start workout','session',1)+btn('My plan','customize')+btn('Check my form','formcheck')+btn('Scan a machine','machine')+'</div>'
-      +(L.length<6?'<div class="km-src kl-note">Volume trends, PRs and recovery need a few weeks of sessions. '+L.length+' logged so far.</div>':'');
+      +(L.length<6?'<div class="km-src kl-note">Trends and PRs need a few weeks. '+L.length+' logged so far.</div>':'');
   }
   function homePanel(){
     var S=status(), n=0; for(var k in S) if(S[k]) n++;
@@ -46356,7 +46356,7 @@ window.KovaLive=(function(){
     div.id='klMode'; div.className='list-item tap';
     div.style.cssText='margin:10px 0 6px';
     div.innerHTML='<div style="flex:1"><div class="li-name">'+(LIVE?'Your data only':'Showing sample data')+'</div>'
-      +'<div class="li-sub">'+(LIVE?'Screens fill from what you log and sync. Tap to preview the app with sample numbers.':'Numbers here are examples. Tap to switch to your own data (starts empty).')+'</div></div>'
+      +'<div class="li-sub">'+(LIVE?'From what you log. Tap to see sample numbers.':'Numbers here are examples. Tap to switch to your own data (starts empty).')+'</div></div>'
       +'<div class="chip">'+(LIVE?'Preview samples':'Use my data')+'</div>';
     div.onclick=function(){
       var to=LIVE?'sample':'live';
@@ -55763,10 +55763,10 @@ window.KovaPrivacy=(function(){
     var at=old||(restore&&restore.nextSibling);
     if(!at||!at.parentNode) return;
     var wrap=document.createElement('div');
-    wrap.innerHTML=row('kpvExport','i-clipboard-text','Export my data','Everything on this phone and on the Kova server, as one file')
-      +row('kpvReads','i-heartbeat','What Kova reads and why','Each health type, what it is for, what never happens to it')
-      +row('kpvPolicy','i-info-circle','Privacy policy','How your data is kept, shared and deleted')
-      +row('kpvDelete','i-trash','Delete my account','Removes your account and every copy of your data',true);
+    wrap.innerHTML=row('kpvExport','i-clipboard-text','Export my data','Everything, as one file')
+      +row('kpvReads','i-heartbeat','What Kova reads and why','What each reading is for')
+      +row('kpvPolicy','i-info-circle','Privacy policy','How your data is kept')
+      +row('kpvDelete','i-trash','Delete my account','Removes everything for good',true);
     while(wrap.firstChild) at.parentNode.insertBefore(wrap.firstChild,at);
     if(old) old.remove();
     document.getElementById('kpvExport').onclick=exportAll;
@@ -55956,7 +55956,7 @@ window.KovaPush=(function(){
       ?'<b>On:</b> reminders arrive on this '+(native()?'phone':'device')+' even when Kova is closed. They follow your time zone ('+esc(tz())+').'
         +' Kova also tells you, from your own data, when sleep is low, when it has been days since a workout, and what time to be in bed.'
       :(supported()?'<b>Right now:</b> reminders only show while Kova is open. Switch one on and Kova offers to send them with the app closed, along with alerts from your own data: sleep is low, days since a workout, when to be in bed.'
-        :'<b>Right now:</b> this browser cannot receive notifications, so reminders only show while Kova is open. In the Kova app they arrive with it closed.');
+        :'<b>Right now:</b> reminders show only while Kova is open here.');
     note.innerHTML='<div style="display:flex;gap:9px"><svg class="ic" style="font-size:15px;color:'+(S.on?'var(--good)':'var(--warn)')+';flex-shrink:0;margin-top:1px"><use href="#i-info-circle"/></svg>'
       +'<div style="flex:1;font-size:11px;line-height:1.5;color:var(--txt-2,rgba(255,255,255,.9))">'+line
       +'<div class="kpu-quiet"><span>Quiet hours</span>'
@@ -56307,7 +56307,7 @@ window.KovaBilling=(function(){
     if(document.getElementById('kbiManage')) return;
     var wrap=document.createElement('div');
     wrap.innerHTML='<div class="list-item tap" id="kbiManage" data-kbi="manage"><div class="li-ico"><svg class="ic"><use href="#i-refresh"/></svg></div><div style="flex:1"><div class="li-name">Manage or cancel subscription</div><div class="li-sub">Opens '+(plat()==='ios'?'the App Store':plat()==='android'?'Google Play':'your billing page')+' in one tap</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>'
-      +'<div class="list-item tap" id="kbiRestore" data-kbi="restore" style="margin-bottom:16px"><div class="li-ico"><svg class="ic"><use href="#i-cloud"/></svg></div><div style="flex:1"><div class="li-name">Restore purchases</div><div class="li-sub">On a new phone, or after reinstalling</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>';
+      +'<div class="list-item tap" id="kbiRestore" data-kbi="restore" style="margin-bottom:16px"><div class="li-ico"><svg class="ic"><use href="#i-cloud"/></svg></div><div style="flex:1"><div class="li-name">Restore purchases</div><div class="li-sub">On a new phone</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>';
     plan.style.marginBottom='8px';
     var ref=plan.nextSibling;
     while(wrap.firstChild) plan.parentNode.insertBefore(wrap.firstChild,ref);
@@ -57322,7 +57322,7 @@ window.KovaRecap=(function(){
     if(document.getElementById('krcRow')) return;
     var tour=document.querySelector('#s-settings [data-go="tour"]'); if(!tour) return;
     var d=document.createElement('div');
-    d.innerHTML='<div class="list-item tap" id="krcRow" style="margin-bottom:16px"><div class="li-ico"><svg class="ic" style="color:var(--acc)"><use href="#i-sparkles"/></svg></div><div style="flex:1"><div class="li-name">Your week, connected</div><div class="li-sub">Your recap, as pictures to share</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>';
+    d.innerHTML='<div class="list-item tap" id="krcRow" style="margin-bottom:16px"><div class="li-ico"><svg class="ic" style="color:var(--acc)"><use href="#i-sparkles"/></svg></div><div style="flex:1"><div class="li-name">Your week, connected</div><div class="li-sub">Your recap, to share</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg></div>';
     tour.style.marginBottom='8px';
     tour.parentNode.insertBefore(d.firstChild,tour.nextSibling);
     var row=document.getElementById('krcRow'), nx=row.nextElementSibling;
@@ -58339,7 +58339,7 @@ window.KovaSocial=(function(){
       after.parentNode.insertBefore(c,after.nextSibling); c.addEventListener('click',openFeed);
     }
     c.innerHTML='<div class="li-ico"><svg class="ic" style="color:var(--acc)"><use href="#i-heartbeat"/></svg></div><div style="flex:1"><div class="li-name">Friends</div><div class="li-sub">'
-      +(S.on?'@'+esc(S.handle)+' \u00b7 your friends\u2019 workouts and records':'Off. Share workouts and PRs with people you choose.')+'</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg>';
+      +(S.on?'@'+esc(S.handle)+' \u00b7 your friends\u2019 workouts and records':'Off. Share with people you choose.')+'</div></div><svg class="ic" style="font-size:14px;opacity:.35"><use href="#i-chevron-right"/></svg>';
   }
   function watch(){
     var A=window.KovaAnalytics; if(!A||A.__so) return;
@@ -63890,7 +63890,7 @@ window.KovaVDock=(function(){
     };
     var hrv=a.hrv, rhr=a.rhr, sl=a.sleep;
     return '<div class="kvd-card kvd-power">'
-      +'<div class="kvd-ch"><div><div class="kvd-ct">Recovery</div><div class="kvd-cs">Today, from sleep, HRV and resting heart rate</div></div>'
+      +'<div class="kvd-ch"><div><div class="kvd-ct">Recovery</div><div class="kvd-cs">From sleep, HRV and resting heart</div></div>'
       +'<button class="kvd-sq" data-go="recovery" aria-label="Open recovery"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></button></div>'
       +'<div class="kvd-big" role="button" tabindex="0" aria-label="'+(s==null?'No recovery score yet':'Recovery '+s+' of 100')+'. Shows where it comes from"><span class="kvd-num">'+(s==null?'—':s)+'</span><span class="kvd-unit">'+(s==null?'':'/100')+'</span>'
       +'<span class="kvd-word '+(s==null?'none':s>=75?'good':s>=50?'mid':'bad')+'">'+(s==null?'Wear your watch to bed for a score':esc(word(s)))+'</span></div>'
@@ -69113,10 +69113,11 @@ window.KovaWhatsNew=(function(){
   /* newest first */
   var REL=[
     {id:'new-2026-11-30',title:'Fuel and Workout, simpler',
-      lines:['Scan and log food sit right under your calories','Half the words on Fuel and Workout','Sage\u2019s check-in shows the moment Fuel opens','Vitals fades softly into its tiles'],
+      lines:['Scan and log food sit right under your calories','Half the words on Fuel, Workout, Sleep and Settings','Sage\u2019s check-in shows the moment Fuel opens','Vitals fades softly into its tiles'],
       steps:[
         ['fuel','Log food, first','Scan, log, the scanner and recipes, right under your calories.',function(){ return q('#scanBtn'); }],
-        ['move','Shorter cards','The same buttons, fewer words.',function(){ return q('#s-move .kv-card')||q('#s-move .card'); }]
+        ['move','Shorter cards','The same buttons, fewer words.',function(){ return q('#s-move .kv-card')||q('#s-move .card'); }],
+        ['settings','Settings, one line each','Every row says what it does in a few words.',function(){ return q('#s-settings .list-item')||q('#s-settings .card'); }]
       ]},
     {id:'new-2026-11-20',title:'Your AI team, in your calendar',
       lines:['Your team reads your calendar, adds events after your OK','Say a name in a car or a crowd','Chat works offline, then answers in full','Photos never spend AI credit by surprise'],
@@ -72771,7 +72772,7 @@ window.KovaPhotoAI=(function(){
   function row(){
     var o=on();
     return '<div class="kpa-row"><div class="kpa-t"><b>Read photos with Kova’s AI</b><small>'
-      +(o?'On: a photo is read only when you tap Scan, Compare or Read, with the cheaper model, and the same photo is never paid for twice.'
+      +(o?'On: only when you tap Scan or Read. Never paid twice.'
          :'Off: photos are never sent to Kova’s AI, so they use no credit. Typing and talking still work.')
       +'</small></div><button type="button" class="kpa-tog'+(o?' on':'')+'" role="switch" aria-checked="'+o+'" aria-label="Read photos with Kova’s AI"><span></span></button></div>';
   }

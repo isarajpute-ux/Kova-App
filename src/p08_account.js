@@ -223,10 +223,10 @@ window.KovaPrivacy=(function(){
     var at=old||(restore&&restore.nextSibling);
     if(!at||!at.parentNode) return;
     var wrap=document.createElement('div');
-    wrap.innerHTML=row('kpvExport','i-clipboard-text','Export my data','Everything on this phone and on the Kova server, as one file')
-      +row('kpvReads','i-heartbeat','What Kova reads and why','Each health type, what it is for, what never happens to it')
-      +row('kpvPolicy','i-info-circle','Privacy policy','How your data is kept, shared and deleted')
-      +row('kpvDelete','i-trash','Delete my account','Removes your account and every copy of your data',true);
+    wrap.innerHTML=row('kpvExport','i-clipboard-text','Export my data','Everything, as one file')
+      +row('kpvReads','i-heartbeat','What Kova reads and why','What each reading is for')
+      +row('kpvPolicy','i-info-circle','Privacy policy','How your data is kept')
+      +row('kpvDelete','i-trash','Delete my account','Removes everything for good',true);
     while(wrap.firstChild) at.parentNode.insertBefore(wrap.firstChild,at);
     if(old) old.remove();
     document.getElementById('kpvExport').onclick=exportAll;

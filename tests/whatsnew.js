@@ -63,7 +63,7 @@ function boot(store) {
   const r29 = N.REL.filter((r) => r.id === 'new-2026-10-29')[0];
   const r30 = N.REL.filter((r) => r.id === 'new-2026-10-30')[0];
   const r32 = N.REL.filter((r) => r.id === 'new-2026-11-02')[0];
-  ck('the newest release (p55): Fuel and Workout simpler, a step on each', rel.id === 'new-2026-11-30' && rel.steps.length === 2 && rel.steps[0][0] === 'fuel' && rel.steps[1][0] === 'move' && rel.lines.every((l) => l.split(' ').length <= 10));
+  ck('the newest release (p55): Fuel and Workout simpler, a step on each', rel.id === 'new-2026-11-30' && rel.steps.length === 3 && rel.steps[0][0] === 'fuel' && rel.steps[1][0] === 'move' && rel.steps[2][0] === 'settings' && rel.lines.every((l) => l.split(' ').length <= 10));
   const r20 = N.REL.filter((r) => r.id === 'new-2026-11-20')[0];
   ck('the newest release (p52): the team in your calendar, names in noise, offline chat, photo credit; steps on the team and Settings', r20.id === 'new-2026-11-20' && r20.steps.length === 2 && r20.steps[0][0] === 'workteam' && r20.steps[1][0] === 'settings' && r20.lines.every((l) => l.split(' ').length <= 10));
   const r15 = N.REL.filter((r) => r.id === 'new-2026-11-15')[0];
