@@ -397,7 +397,7 @@ window.KovaZone2=(function(){
     return '<div class="kv-card kz2c" id="kz2Card"><div class="kv-h"><span>ZONE 2</span><button type="button" class="kz2c-q" data-z2="what" aria-label="What is Zone 2?">'+ic('info-circle')+'</button></div>'
       +'<div class="kz2c-row"><div><div class="kz2p-num sm">'+w.measured+'<i>/ '+g+' min</i></div><span>this week, measured in Zone 2'+(w.feel?' \u00b7 '+w.feel+' by feel':'')+'</span></div><div class="kz2p-pv">'+ring(w.measured/g,'Weekly Zone 2 goal')+'<div><b>'+z.lo+'\u2013'+z.hi+'</b><span>bpm</span></div></div></div>'
       +(R?'<div class="kz2c-last">A run is going: '+mmss(elapsed())+'.</div>':last?'<div class="kz2c-last">Last run '+new Date(last.t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+': '+mmss(last.dur)+(last.hr?', '+Math.round(last.inZone/60000)+' min in zone':' by feel')+(last.dist?', '+distText(last.dist)+' '+unit():'')+(trend!=null?'. Aerobic pace '+(trend>0?trend+' s faster':trend<0?(-trend)+' s slower':'the same')+' than 3+ weeks ago':'')+'.</div>'
-        :'<div class="kz2c-last">No Zone 2 runs yet. Easy, conversational runs build the base every other kind of running sits on.</div>')
+        :'<div class="kz2c-last">No Zone 2 runs yet. Easy runs build your base.</div>')
       +'<div class="kl-acts kz2-acts"><div class="chip on km-cta" data-z2="go" role="button" tabindex="0">'+(R?'Back to my run':'Open Zone 2')+'</div><div class="chip" data-z2="setup" role="button" tabindex="0">My range and goal</div></div></div>';
   }
   function whatSheet(){

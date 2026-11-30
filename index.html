@@ -8526,6 +8526,15 @@ body.soft-light .kbk-tog{background:rgba(255,255,255,.1)}
 .kci-tog.on span::after{transform:translateX(14px)}
 .kci-msg{display:block;margin:10px auto 0;background:none;border:0;color:var(--acc,#fff);font:inherit;font-size:12.5px;cursor:pointer}
 
+/* p55: compact. Three small tiles to a row, smaller numbers */
+.kci-g{grid-template-columns:repeat(3,1fr);gap:6px}
+.kci-c{padding:8px 9px}
+.kci-v{font-size:15px}
+.kci-k{font-size:10.5px}
+.kci-c .kci-when,.kci-c>div:nth-child(3){font-size:10.5px}
+.kci-k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kci-s{font-size:10.5px}
+
 </style>
 <style id="p08-goalplus">
 /* p30: the second question for hiking, cycling and calisthenics */
@@ -13792,6 +13801,13 @@ body.ks-on #kovaFab{display:none!important}
     </div>
   </div>
 
+  <!-- p55: the four ways to log food come first, right under the calories -->
+  <div class="grid4" style="margin-bottom:10px">
+    <div class="qa" id="scanBtn"><svg class="ic" style="font-size:17px"><use href="#i-device-mobile"/></svg><span>Scan food</span></div>
+    <div class="qa" id="logBtn"><svg class="ic" style="font-size:17px"><use href="#i-search"/></svg><span>Log food</span></div>
+    <div class="qa" data-go="scanner"><svg class="ic" style="font-size:17px"><use href="#i-target"/></svg><span>Scanner</span></div>
+    <div class="qa" data-go="recipes"><svg class="ic" style="font-size:17px"><use href="#i-tools-kitchen-2"/></svg><span>Recipes</span></div>
+  </div>
   <div class="kvx" id="fuelBal"></div>
   <div id="goalFuel"></div>
   <div id="kciSlot" class="kl-keep"></div>
@@ -13801,12 +13817,6 @@ body.ks-on #kovaFab{display:none!important}
     <div class="kova-txt" id="fuelWhy"></div>
   </div>
 
-  <div class="grid4" style="margin-bottom:10px">
-    <div class="qa" id="scanBtn"><svg class="ic" style="font-size:17px"><use href="#i-device-mobile"/></svg><span>Scan food</span></div>
-    <div class="qa" id="logBtn"><svg class="ic" style="font-size:17px"><use href="#i-search"/></svg><span>Log food</span></div>
-    <div class="qa" data-go="scanner"><svg class="ic" style="font-size:17px"><use href="#i-target"/></svg><span>Scanner</span></div>
-    <div class="qa" data-go="recipes"><svg class="ic" style="font-size:17px"><use href="#i-tools-kitchen-2"/></svg><span>Recipes</span></div>
-  </div>
 
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
@@ -13877,7 +13887,7 @@ body.ks-on #kovaFab{display:none!important}
     <div class="sec-h" style="margin:0">Micronutrients</div>
     <div class="chip" data-kmi="tog" role="button" tabindex="0" style="font-size:10.5px">See all</div>
   </div>
-  <div class="sub" style="margin-bottom:8px">Macros hitting target doesn't mean the diet is complete — low fiber and blown-out sodium happen even at the right calories</div>
+  <div class="sub" style="margin-bottom:8px">Fiber, sodium and vitamins, not just macros.</div>
   <div class="grid2" style="grid-template-columns:1fr 1fr 1fr" id="microGrid"></div>
 
   <div class="card">
@@ -13919,7 +13929,7 @@ body.ks-on #kovaFab{display:none!important}
 
   <div class="card kova">
     <div class="kova-h"><div class="kova-dot"></div><div class="kova-lbl">HOW KOVA CALCULATES YOUR BURN</div></div>
-    <div class="kova-txt">Watches overestimate calories burned. Kova ignores that and compares your real weight trend against what you actually ate. Takes about two weeks of data, then it's accurate.</div>
+    <div class="kova-txt">Kova checks your weight trend against what you ate. Accurate after about two weeks.</div>
   </div>
 
 </section>
@@ -21804,7 +21814,7 @@ function openLibrary(title,rec,onPick){
     var bw=FUEL_BASE.src==='calc'?'Your calculated baseline':'Baseline';
     if(window.KovaMode&&KovaMode.live&&FUEL_BASE.src==='demo'){
       var mp=window.KovaMaint&&KovaMaint.prof(), rd=mp&&(mp.asked||mp.train.pick);
-      el.innerHTML=(rd?'Your numbers are ready. Tap Use as my Fuel target to set your calories.':'No calorie target yet. Kova won\u2019t guess one \u2014 answer five questions and it works out your maintenance from your body, steps, sleep and training.')
+      el.innerHTML=(rd?'Your numbers are ready. Tap Use as my Fuel target to set your calories.':'No calorie target yet. Five quick questions and Kova works it out.')
         +'<div class="tap" data-go="maint" style="margin-top:9px;font-size:11px;font-weight:600;color:var(--acc);cursor:pointer">'+(rd?'See my numbers':'Find my maintenance')+' \u203a</div>';
       return;
     }
@@ -46004,7 +46014,7 @@ window.KovaMaint=(function(){
     var el=document.getElementById('fuelBal'); if(!el||!window.KovaFuel) return;
     var p=prof();
     if(!p||!(p.applied||p.asked||p.train.pick)){
-      el.innerHTML=card('ENERGY BALANCE','<div class="km-empty">Kova doesn\u2019t know your burn yet, so it can\u2019t tell you whether today is a surplus or a deficit.</div>'
+      el.innerHTML=card('ENERGY BALANCE','<div class="km-empty">Kova doesn\u2019t know your burn yet.</div>'
         +'<div class="chip on km-cta" data-go="maint">Find my maintenance \u00b7 5 questions</div>',null,null,'maint');
       return;
     }
@@ -46190,7 +46200,7 @@ window.KovaLive=(function(){
   function movePanel(){
     var L=sessions(), q=null; try{ q=KP.get('quiz'); }catch(e){}
     if(!L.length){
-      return card('TRAINING','<div class="km-empty">'+(q?'Your plan is ready \u2014 '+q.days+' days, '+q.mins+' min. Log your first session and this screen starts filling in.':'No sessions yet. Answer a few questions and Kova builds a plan around your days and equipment, or just start lifting and log as you go.')+'</div>'
+      return card('TRAINING','<div class="km-empty">'+(q?'Your plan is ready: '+q.days+' days, '+q.mins+' min.':'No sessions yet. Build a plan, or just start lifting.')+'</div>'
         +'<div class="kl-acts">'+(q?btn('Start workout','session',1)+btn('See my plan','customize'):btn('Build my plan','quiz',1)+btn('Start a blank session','session'))+btn('Check my form','formcheck')+btn('Scan a machine','machine')+'</div>','Nothing on this screen is sample data.');
     }
     var now=new Date(), ws=new Date(now); ws.setDate(now.getDate()-((now.getDay()+6)%7)); ws.setHours(0,0,0,0);
@@ -61234,7 +61244,7 @@ window.KovaBody=(function(){
     c.innerHTML='<div class="kb-head"><div class="kb-t">Weight trend</div>'
       +(chg!=null?'<div class="lbl kb-chg '+(chg<0?'dn':'up')+'">'+(chg>0?'+':chg<0?'−':'')+Math.abs(Math.round(chg*10)/10)+' '+u.toUpperCase()+' THIS MONTH</div>':'')+'</div>'
       +'<div class="sub" style="margin-bottom:6px">'+(tr!=null?'Trend '+(tr>0?'+':tr<0?'−':'')+Math.abs(Math.round(toU(tr)*10)/10)+' '+u+' a week over 4 weeks. The trend, not one weigh-in, sets your calories.'
-        :'Weigh in at the same time each day. The trend, not one weigh-in, sets your calories.')+'</div>'
+        :'Same time each day. The trend sets your calories.')+'</div>'
       +'<svg id="wtChart" width="100%" viewBox="0 0 280 130" role="img" aria-label="Weight trend, chart" style="display:block;cursor:pointer;touch-action:none">'+chart(W,S.sel)+'</svg>'
       +'<div class="kb-axis" id="wtAxis">'+(W.length>1?'<span class="lbl">'+short(W[0].t)+'</span><span class="lbl">'+short(W[W.length-1].t)+'</span>':'')+'</div>'
       +(sel?'<div class="card kb-pt"><div class="lbl" id="wtPtLbl">'+esc(short(sel.t).toUpperCase())+' · '+esc(fmt(sel.kg).toUpperCase())+'</div>'
@@ -65546,7 +65556,7 @@ window.KovaGoal=(function(){
     var g=id();
     if(!g){
       return '<div class="card kg-card"><div class="lbl">BUILT AROUND</div><div class="kg-name">Your goal</div>'
-        +'<div class="sub kg-p">Tell Kova what you train for (looking lean, bulking, running, swimming, hiking, cycling...) and your workouts, food and sleep all follow it.</div>'
+        +'<div class="sub kg-p">Pick what you train for. Workouts, food and sleep follow it.</div>'
         +'<button class="btn" data-kg="quiz">Pick my goal</button></div>';
     }
     var h='<div class="card kg-card"><div class="kg-top"><div><div class="lbl">BUILT AROUND</div><div class="kg-name">'+esc(name(g))+'</div></div>'
@@ -66364,11 +66374,11 @@ window.KovaCheckin=(function(){
       +'<div class="kci-sub">Your nutrition coach · '+(on?'every evening at '+when:'check-ins are off')+'</div></div></div>'
       +(busy(e)?'<div class="kci-say">'+esc(e.n)+' is reading your week…</div>'
         :said?'<div class="kci-say">'+esc(said.slice(0,420))+(said.length>420?'…':'')+'<span class="kci-when"> · '+esc(ago(j.end||j.at))+'</span></div>'
-        :'<div class="kci-say none">No check-in yet. Tap Check in now and '+esc(e.n)+' reads your week: food, training, sleep and weight.</div>')
+        :'<div class="kci-say none">No check-in yet. '+esc(e.n)+' reads your week when you tap Check in.</div>')
       +'<div class="kci-wk">This week</div><div class="kci-g">'
         +cell('Food logged',W.logged+' of 7 days',W.logged?'Keep logging, it is what '+e.n+' reads':'Nothing logged yet')
-        +cell('Calories a day',cal,W.kcal==null?'No food logged yet':W.target?'average against your target':'No target yet: Find my maintenance')
-        +cell('Protein a day',W.protein==null?'—':n0(W.protein)+' g'+(W.target&&W.target.p?' / '+n0(W.target.p)+' g':''),W.protein==null?'No food logged yet':'average')
+        +cell('Calories/day',cal,W.kcal==null?'No food logged yet':W.target?'average against your target':'No target yet: Find my maintenance')
+        +cell('Protein/day',W.protein==null?'—':n0(W.protein)+' g'+(W.target&&W.target.p?' / '+n0(W.target.p)+' g':''),W.protein==null?'No food logged yet':'average')
         +cell('Workouts',String(W.sessions),W.sessions?'this week':'None logged this week')
         +cell('Sleep',W.sleepH==null?'—':W.sleepH.toFixed(1)+' h',W.sleepH==null?'No nights yet':'average of '+W.nights+' night'+(W.nights===1?'':'s'))
         +cell('Weight',W.weight==null?'—':W.weight.toFixed(1)+' kg',W.weightChange==null?(W.weight==null?'No weigh-ins yet':'one weigh-in so far'):(W.weightChange>0?'+':'')+W.weightChange.toFixed(1)+' kg this week')
@@ -66407,6 +66417,8 @@ window.KovaCheckin=(function(){
   });
   document.addEventListener('kova:screen',function(e){ if(e&&e.detail==='fuel') paint(); });
   setTimeout(paint,0);
+  /* p55: the AI team loads after the first screen; opening Fuel before it left this card missing until the next visit */
+  (function wait(n){ if(coach()){ paint(); return; } if(n<80) setTimeout(function(){ wait(n+1); },250); })(0);
   return {paint:paint,week:week,coach:coach,now:now,toggle:toggle,JOB:JOB};
 })();
 
@@ -68993,7 +69005,7 @@ window.KovaZone2=(function(){
     return '<div class="kv-card kz2c" id="kz2Card"><div class="kv-h"><span>ZONE 2</span><button type="button" class="kz2c-q" data-z2="what" aria-label="What is Zone 2?">'+ic('info-circle')+'</button></div>'
       +'<div class="kz2c-row"><div><div class="kz2p-num sm">'+w.measured+'<i>/ '+g+' min</i></div><span>this week, measured in Zone 2'+(w.feel?' \u00b7 '+w.feel+' by feel':'')+'</span></div><div class="kz2p-pv">'+ring(w.measured/g,'Weekly Zone 2 goal')+'<div><b>'+z.lo+'\u2013'+z.hi+'</b><span>bpm</span></div></div></div>'
       +(R?'<div class="kz2c-last">A run is going: '+mmss(elapsed())+'.</div>':last?'<div class="kz2c-last">Last run '+new Date(last.t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+': '+mmss(last.dur)+(last.hr?', '+Math.round(last.inZone/60000)+' min in zone':' by feel')+(last.dist?', '+distText(last.dist)+' '+unit():'')+(trend!=null?'. Aerobic pace '+(trend>0?trend+' s faster':trend<0?(-trend)+' s slower':'the same')+' than 3+ weeks ago':'')+'.</div>'
-        :'<div class="kz2c-last">No Zone 2 runs yet. Easy, conversational runs build the base every other kind of running sits on.</div>')
+        :'<div class="kz2c-last">No Zone 2 runs yet. Easy runs build your base.</div>')
       +'<div class="kl-acts kz2-acts"><div class="chip on km-cta" data-z2="go" role="button" tabindex="0">'+(R?'Back to my run':'Open Zone 2')+'</div><div class="chip" data-z2="setup" role="button" tabindex="0">My range and goal</div></div></div>';
   }
   function whatSheet(){
@@ -69100,6 +69112,12 @@ window.KovaWhatsNew=(function(){
 
   /* newest first */
   var REL=[
+    {id:'new-2026-11-30',title:'Fuel and Workout, simpler',
+      lines:['Scan and log food sit right under your calories','Half the words on Fuel and Workout','Sage\u2019s check-in shows the moment Fuel opens','Vitals fades softly into its tiles'],
+      steps:[
+        ['fuel','Log food, first','Scan, log, the scanner and recipes, right under your calories.',function(){ return q('#scanBtn'); }],
+        ['move','Shorter cards','The same buttons, fewer words.',function(){ return q('#s-move .kv-card')||q('#s-move .card'); }]
+      ]},
     {id:'new-2026-11-20',title:'Your AI team, in your calendar',
       lines:['Your team reads your calendar, adds events after your OK','Say a name in a car or a crowd','Chat works offline, then answers in full','Photos never spend AI credit by surprise'],
       steps:[
@@ -69723,7 +69741,7 @@ window.KovaRecovery=(function(){
         +'<div class="krc-leg"><span><i class="r-ready"></i>Ready</span><span><i class="r-mid"></i>Recovering</span><span><i class="r-rest"></i>Needs rest</span></div></div></div>'
       +(any?(rest.length||mid.length?'<div class="krc-l">Resting: '+rest.concat(mid).slice(0,4).map(function(m){ return '<button type="button" class="krc-m" data-krc="m" data-m="'+m+'">'+esc(M[m].n)+' '+M[m].pct+'%</button>'; }).join('')+'</div>':'<div class="krc-l">Everything is recovered. A good day for a full workout.</div>')
           +(big.length?'<div class="krc-l">Ready: '+esc(big.slice(0,5).map(function(m){ return M[m].n; }).join(', '))+'</div>':'')
-        :'<div class="krc-l">No sets logged yet, so every muscle is fresh. Log a workout and this map shows what needs rest.</div>')
+        :'<div class="krc-l">No sets yet, so every muscle is fresh.</div>')
       +'<div class="kl-acts krc-acts"><div class="chip on km-cta" data-krc="fresh" role="button" tabindex="0">Train what’s fresh</div><div class="chip" data-krc="play" role="button" tabindex="0" title="Kova talks you through it: one exercise at a time, a rest timer and a voice">Coach me</div></div></div>';
   }
 
@@ -71299,7 +71317,7 @@ window.KovaDream=(function(){
     } else if(o){
       h+='<div class="krc-l">Your goal is saved. Add your height, weight and age so Kova can work out what to gain, lose and eat.</div>';
     } else {
-      h+='<div class="krc-l">Send a photo or video of the body you want, from an actor, an athlete or anyone. Add one of you and Kova lights up what to build on your own body, maps your change and writes your split and meals.</div>';
+      h+='<div class="krc-l">Show Kova the body you want. It shows what to build, and how.</div>';
     }
     return h+'<div class="kl-acts krc-acts"><div class="chip on km-cta" data-kdp="open" role="button" tabindex="0">'+(o?'Open my dream physique':'Find my dream physique')+'</div></div></div>';
   }

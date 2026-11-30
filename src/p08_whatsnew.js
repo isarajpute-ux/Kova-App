@@ -23,6 +23,12 @@ window.KovaWhatsNew=(function(){
 
   /* newest first */
   var REL=[
+    {id:'new-2026-11-30',title:'Fuel and Workout, simpler',
+      lines:['Scan and log food sit right under your calories','Half the words on Fuel and Workout','Sage\u2019s check-in shows the moment Fuel opens','Vitals fades softly into its tiles'],
+      steps:[
+        ['fuel','Log food, first','Scan, log, the scanner and recipes, right under your calories.',function(){ return q('#scanBtn'); }],
+        ['move','Shorter cards','The same buttons, fewer words.',function(){ return q('#s-move .kv-card')||q('#s-move .card'); }]
+      ]},
     {id:'new-2026-11-20',title:'Your AI team, in your calendar',
       lines:['Your team reads your calendar, adds events after your OK','Say a name in a car or a crowd','Chat works offline, then answers in full','Photos never spend AI credit by surprise'],
       steps:[

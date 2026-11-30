@@ -280,7 +280,7 @@ window.KovaDream=(function(){
     } else if(o){
       h+='<div class="krc-l">Your goal is saved. Add your height, weight and age so Kova can work out what to gain, lose and eat.</div>';
     } else {
-      h+='<div class="krc-l">Send a photo or video of the body you want, from an actor, an athlete or anyone. Add one of you and Kova lights up what to build on your own body, maps your change and writes your split and meals.</div>';
+      h+='<div class="krc-l">Show Kova the body you want. It shows what to build, and how.</div>';
     }
     return h+'<div class="kl-acts krc-acts"><div class="chip on km-cta" data-kdp="open" role="button" tabindex="0">'+(o?'Open my dream physique':'Find my dream physique')+'</div></div></div>';
   }

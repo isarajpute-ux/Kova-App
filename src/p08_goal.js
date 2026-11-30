@@ -389,7 +389,7 @@ window.KovaGoal=(function(){
     var g=id();
     if(!g){
       return '<div class="card kg-card"><div class="lbl">BUILT AROUND</div><div class="kg-name">Your goal</div>'
-        +'<div class="sub kg-p">Tell Kova what you train for (looking lean, bulking, running, swimming, hiking, cycling...) and your workouts, food and sleep all follow it.</div>'
+        +'<div class="sub kg-p">Pick what you train for. Workouts, food and sleep follow it.</div>'
         +'<button class="btn" data-kg="quiz">Pick my goal</button></div>';
     }
     var h='<div class="card kg-card"><div class="kg-top"><div><div class="lbl">BUILT AROUND</div><div class="kg-name">'+esc(name(g))+'</div></div>'

@@ -69,11 +69,11 @@ window.KovaCheckin=(function(){
       +'<div class="kci-sub">Your nutrition coach · '+(on?'every evening at '+when:'check-ins are off')+'</div></div></div>'
       +(busy(e)?'<div class="kci-say">'+esc(e.n)+' is reading your week…</div>'
         :said?'<div class="kci-say">'+esc(said.slice(0,420))+(said.length>420?'…':'')+'<span class="kci-when"> · '+esc(ago(j.end||j.at))+'</span></div>'
-        :'<div class="kci-say none">No check-in yet. Tap Check in now and '+esc(e.n)+' reads your week: food, training, sleep and weight.</div>')
+        :'<div class="kci-say none">No check-in yet. '+esc(e.n)+' reads your week when you tap Check in.</div>')
       +'<div class="kci-wk">This week</div><div class="kci-g">'
         +cell('Food logged',W.logged+' of 7 days',W.logged?'Keep logging, it is what '+e.n+' reads':'Nothing logged yet')
-        +cell('Calories a day',cal,W.kcal==null?'No food logged yet':W.target?'average against your target':'No target yet: Find my maintenance')
-        +cell('Protein a day',W.protein==null?'—':n0(W.protein)+' g'+(W.target&&W.target.p?' / '+n0(W.target.p)+' g':''),W.protein==null?'No food logged yet':'average')
+        +cell('Calories/day',cal,W.kcal==null?'No food logged yet':W.target?'average against your target':'No target yet: Find my maintenance')
+        +cell('Protein/day',W.protein==null?'—':n0(W.protein)+' g'+(W.target&&W.target.p?' / '+n0(W.target.p)+' g':''),W.protein==null?'No food logged yet':'average')
         +cell('Workouts',String(W.sessions),W.sessions?'this week':'None logged this week')
         +cell('Sleep',W.sleepH==null?'—':W.sleepH.toFixed(1)+' h',W.sleepH==null?'No nights yet':'average of '+W.nights+' night'+(W.nights===1?'':'s'))
         +cell('Weight',W.weight==null?'—':W.weight.toFixed(1)+' kg',W.weightChange==null?(W.weight==null?'No weigh-ins yet':'one weigh-in so far'):(W.weightChange>0?'+':'')+W.weightChange.toFixed(1)+' kg this week')
@@ -112,5 +112,7 @@ window.KovaCheckin=(function(){
   });
   document.addEventListener('kova:screen',function(e){ if(e&&e.detail==='fuel') paint(); });
   setTimeout(paint,0);
+  /* p55: the AI team loads after the first screen; opening Fuel before it left this card missing until the next visit */
+  (function wait(n){ if(coach()){ paint(); return; } if(n<80) setTimeout(function(){ wait(n+1); },250); })(0);
   return {paint:paint,week:week,coach:coach,now:now,toggle:toggle,JOB:JOB};
 })();

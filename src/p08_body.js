@@ -317,7 +317,7 @@ window.KovaBody=(function(){
     c.innerHTML='<div class="kb-head"><div class="kb-t">Weight trend</div>'
       +(chg!=null?'<div class="lbl kb-chg '+(chg<0?'dn':'up')+'">'+(chg>0?'+':chg<0?'−':'')+Math.abs(Math.round(chg*10)/10)+' '+u.toUpperCase()+' THIS MONTH</div>':'')+'</div>'
       +'<div class="sub" style="margin-bottom:6px">'+(tr!=null?'Trend '+(tr>0?'+':tr<0?'−':'')+Math.abs(Math.round(toU(tr)*10)/10)+' '+u+' a week over 4 weeks. The trend, not one weigh-in, sets your calories.'
-        :'Weigh in at the same time each day. The trend, not one weigh-in, sets your calories.')+'</div>'
+        :'Same time each day. The trend sets your calories.')+'</div>'
       +'<svg id="wtChart" width="100%" viewBox="0 0 280 130" role="img" aria-label="Weight trend, chart" style="display:block;cursor:pointer;touch-action:none">'+chart(W,S.sel)+'</svg>'
       +'<div class="kb-axis" id="wtAxis">'+(W.length>1?'<span class="lbl">'+short(W[0].t)+'</span><span class="lbl">'+short(W[W.length-1].t)+'</span>':'')+'</div>'
       +(sel?'<div class="card kb-pt"><div class="lbl" id="wtPtLbl">'+esc(short(sel.t).toUpperCase())+' · '+esc(fmt(sel.kg).toUpperCase())+'</div>'

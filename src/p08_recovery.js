@@ -105,7 +105,7 @@ window.KovaRecovery=(function(){
         +'<div class="krc-leg"><span><i class="r-ready"></i>Ready</span><span><i class="r-mid"></i>Recovering</span><span><i class="r-rest"></i>Needs rest</span></div></div></div>'
       +(any?(rest.length||mid.length?'<div class="krc-l">Resting: '+rest.concat(mid).slice(0,4).map(function(m){ return '<button type="button" class="krc-m" data-krc="m" data-m="'+m+'">'+esc(M[m].n)+' '+M[m].pct+'%</button>'; }).join('')+'</div>':'<div class="krc-l">Everything is recovered. A good day for a full workout.</div>')
           +(big.length?'<div class="krc-l">Ready: '+esc(big.slice(0,5).map(function(m){ return M[m].n; }).join(', '))+'</div>':'')
-        :'<div class="krc-l">No sets logged yet, so every muscle is fresh. Log a workout and this map shows what needs rest.</div>')
+        :'<div class="krc-l">No sets yet, so every muscle is fresh.</div>')
       +'<div class="kl-acts krc-acts"><div class="chip on km-cta" data-krc="fresh" role="button" tabindex="0">Train what’s fresh</div><div class="chip" data-krc="play" role="button" tabindex="0" title="Kova talks you through it: one exercise at a time, a rest timer and a voice">Coach me</div></div></div>';
   }
 
