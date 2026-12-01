@@ -1,0 +1,44 @@
+/* p57: calmer containers, every chart and number kept (the owner: "mix a little
+   of both... blend the background of the box of the visual to the background of
+   the metric... show everything while not making it look like too much").
+   From the research: density is fine when visual weight is tuned (Linear),
+   grouping by spacing beats boxes inside boxes (Gestalt proximity), and the
+   data should be the brightest thing on screen, not the frames around it.
+     - cards: flatter, one hairline, no heavy drop shadow or glow edge;
+     - boxes inside cards and the tile rows: the card's own tint, no border,
+       so they read as part of the card, not grey boxes on top of it;
+     - icons in those tiles sit in a soft circle of the section's colour.
+   The app's own colours, fonts and layouts stay. */
+
+/* ---------- cards ---------- */
+.app .card:not(.wglow):not(.kova),.app .kv-card{
+  background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.075);border-radius:24px;
+  box-shadow:none;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.app .card.kova{box-shadow:none}
+body.soft-light .app .card:not(.wglow):not(.kova),body.soft-light .app .kv-card{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.14)}
+body.light-mode .app .card:not(.wglow):not(.kova),body.light-mode .app .kv-card{background:rgba(255,255,255,.72);border-color:rgba(20,20,26,.06);box-shadow:0 1px 2px rgba(20,20,26,.04)}
+
+/* ---------- boxes inside a card take the card's tint ---------- */
+.app .card :is(.kci-c,.kci-say,.km-tri>div,.kfl-cards .card,.wtd-box,.sd-box),
+.app .card .card{background:rgba(255,255,255,.035)!important;border:0!important;box-shadow:none!important}
+body.light-mode .app .card :is(.kci-c,.kci-say,.km-tri>div,.kfl-cards .card),
+body.light-mode .app .card .card{background:rgba(20,20,26,.035)!important}
+
+/* ---------- tile rows (Fuel's Scan / Log / Scanner / Recipes and the like) ---------- */
+.app .grid4{gap:8px}
+.app .qa{background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.06);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;gap:8px}
+.app .qa>svg.ic{box-sizing:content-box;padding:9px;border-radius:50%;
+  background:color-mix(in srgb,var(--acc,#fff) 16%,transparent);color:var(--acc,#fff)}
+.app .qa span{color:var(--txt-2,rgba(255,255,255,.75))}
+body.soft-light .app .qa{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.12)}
+body.light-mode .app .qa{background:rgba(255,255,255,.72);border-color:rgba(20,20,26,.06)}
+body.light-mode .app .qa>svg.ic{background:color-mix(in srgb,var(--acc,#333) 14%,transparent)}
+
+/* ---------- Today: the labels round the week ring sit in the card, not on boxes ---------- */
+#wheelBoxes>div{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.06)!important;box-shadow:none!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
+body.light-mode #wheelBoxes>div{background:rgba(255,255,255,.8)!important;border-color:rgba(20,20,26,.06)!important}
+/* the Work OS card on Today in the screen's own card style (it was a bright white slab in dark) */
+body:not(.light-mode) .app[data-pillar="home"] .oshero{background:rgba(255,255,255,.04)!important;border:.5px solid rgba(255,255,255,.075)!important;box-shadow:none!important;color:var(--txt,#fff)!important}
+body:not(.light-mode) .app[data-pillar="home"] .oshero *{color:inherit}
+body:not(.light-mode) .app[data-pillar="home"] .oshero :is(.oshero-k,.oshero-s,.lbl){opacity:.6}
+body.soft-light .app[data-pillar="home"] .oshero{background:rgba(255,255,255,.09)!important;border-color:rgba(255,255,255,.14)!important}

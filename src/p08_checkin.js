@@ -71,8 +71,8 @@ window.KovaCheckin=(function(){
         :said?'<div class="kci-say">'+esc(said.slice(0,420))+(said.length>420?'…':'')+'<span class="kci-when"> · '+esc(ago(j.end||j.at))+'</span></div>'
         :'<div class="kci-say none">No check-in yet. '+esc(e.n)+' reads your week when you tap Check in.</div>')
       +'<div class="kci-wk">This week</div><div class="kci-g">'
-        +cell('Food logged',W.logged+' of 7 days',W.logged?'Keep logging, it is what '+e.n+' reads':'Nothing logged yet')
-        +cell('Calories/day',cal,W.kcal==null?'No food logged yet':W.target?'average against your target':'No target yet: Find my maintenance')
+        +cell('Food logged',W.logged+' of 7 days',W.logged?'Keep logging':'Nothing logged yet')
+        +cell('Calories/day',cal,W.kcal==null?'No food logged yet':W.target?'average':'No target yet')
         +cell('Protein/day',W.protein==null?'—':n0(W.protein)+' g'+(W.target&&W.target.p?' / '+n0(W.target.p)+' g':''),W.protein==null?'No food logged yet':'average')
         +cell('Workouts',String(W.sessions),W.sessions?'this week':'None logged this week')
         +cell('Sleep',W.sleepH==null?'—':W.sleepH.toFixed(1)+' h',W.sleepH==null?'No nights yet':'average of '+W.nights+' night'+(W.nights===1?'':'s'))

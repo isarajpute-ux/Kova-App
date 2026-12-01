@@ -1,0 +1,19 @@
+/* p58: one screen at a time on a phone; the cards flow into pages you swipe
+   (src/p08_pager.js). */
+.screen.on.kpg{display:block;overflow-x:auto;overflow-y:hidden;padding-bottom:0!important;
+  column-count:1;column-gap:28px;column-fill:auto;
+  scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.screen.kpg::-webkit-scrollbar{display:none}
+.screen.kpg>*{break-inside:avoid;-webkit-column-break-inside:avoid}
+body.kpg-on .main{overflow-y:hidden}
+.kpg-dots{position:fixed;left:calc(50% + 28px);bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:45;
+  display:flex;gap:7px;padding:7px 10px;border-radius:999px;background:rgba(20,20,24,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.kpg-dots[hidden]{display:none}
+.kpg-dots button{width:7px;height:7px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.35);cursor:pointer;transition:width .2s,background .2s}
+.kpg-dots button.on{width:20px;background:var(--acc,#fff)}
+.kpg-dots button::after{content:"";position:absolute;inset:-10px -4px}
+.kpg-dots button{position:relative}
+body.light-mode .kpg-dots{background:rgba(255,255,255,.75)}
+body.light-mode .kpg-dots button{background:rgba(20,20,26,.25)}
+body.light-mode .kpg-dots button.on{background:var(--acc,#222)}
+body.ks-touring .kpg-dots{display:none}
